@@ -1,6 +1,6 @@
- name: Update LS manifest
+name: Update LS manifest
 
-  on:
+  "on":
     schedule:
       - cron: "0 */6 * * *"
     workflow_dispatch:
@@ -25,11 +25,8 @@
           run: python -m pip install pyyaml
 
         - name: Download official Ludusavi manifest
-          run: |
-            curl --fail --location \
-              "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/refs/heads/data/data/m
-  anifest.yaml" \
-              --output manifest.yaml
+          run: curl --fail --location "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifes
+  t/refs/heads/data/data/manifest.yaml" --output manifest.yaml
 
         - name: Generate LS.json
           run: python scripts/build_ls.py manifest.yaml LS.json
