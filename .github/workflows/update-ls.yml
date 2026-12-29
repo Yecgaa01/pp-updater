@@ -1,5 +1,5 @@
 name: Update LS manifest
-on: {workflow_dispatch:}
+on: workflow_dispatch
 permissions:
   contents: write
 jobs:
