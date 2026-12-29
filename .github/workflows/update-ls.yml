@@ -1,43 +1,42 @@
 name: Update LS manifest
 
-  "on":
-    schedule:
-      - cron: "0 */6 * * *"
-    workflow_dispatch:
+"on":
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
 
-  permissions:
-    contents: write
+permissions:
+  contents: write
 
-  jobs:
-    update:
-      runs-on: ubuntu-latest
+jobs:
+  update:
+    runs-on: ubuntu-latest
 
-      steps:
-        - name: Checkout repository
-          uses: actions/checkout@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-        - name: Set up Python
-          uses: actions/setup-python@v5
-          with:
-            python-version: "3.12"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-        - name: Install dependencies
-          run: python -m pip install pyyaml
+      - name: Install dependencies
+        run: python -m pip install pyyaml
 
-        - name: Download official Ludusavi manifest
-          run: curl --fail --location "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifes
-  t/refs/heads/data/data/manifest.yaml" --output manifest.yaml
+      - name: Download official Ludusavi manifest
+        run: curl --fail --location "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/refs/heads/data/data/manifest.yaml" --output manifest.yaml
 
-        - name: Generate LS.json
-          run: python scripts/build_ls.py manifest.yaml LS.json
+      - name: Generate LS.json
+        run: python scripts/build_ls.py manifest.yaml LS.json
 
-        - name: Validate generated JSON
-          run: python -m json.tool LS.json > /dev/null
+      - name: Validate generated JSON
+        run: python -m json.tool LS.json > /dev/null
 
-        - name: Commit and push changes
-          run: |
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add LS.json
-            git diff --cached --quiet || git commit -m "Update LS manifest"
-            git push
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LS.json
+          git diff --cached --quiet || git commit -m "Update LS manifest"
+          git push
